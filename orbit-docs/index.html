@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbit Documentation Samples — Vaishnavi Arunkumar</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ground: #F8FAFC;
+  --surface: #FFFFFF;
+  --ink: #1A202C;
+  --ink-2: #4A5568;
+  --accent: #2563EB;
+  --accent-light: #EBF2FF;
+  --border: #E2E8F0;
+  --sidebar-bg: #0F172A;
+  --sidebar-fg: #CBD5E1;
+  --sidebar-2: #64748B;
+  --sidebar-accent: #38BDF8;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', Menlo, 'Cascadia Code', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--ground);
+  color: var(--ink);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ─── */
+
+.sidebar {
+  width: 252px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 1.5rem 1.25rem 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-product {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sidebar-accent);
+  margin-bottom: 0.2rem;
+}
+
+.sidebar-title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: #fff;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--sidebar-2);
+  text-decoration: none;
+  font-size: 0.75rem;
+  padding: 0.7rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: color 0.15s;
+}
+
+.back-link:hover { color: var(--sidebar-fg); }
+.back-link::before { content: '←'; }
+
+.nav-group {
+  padding: 1rem 0 0.25rem;
+}
+
+.nav-group-label {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(100,116,139,0.55);
+  padding: 0 1.25rem;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-type-pill {
+  font-size: 0.58rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pill-feature { background: rgba(56,189,248,0.15); color: #38BDF8; }
+.pill-concept { background: rgba(167,139,250,0.15); color: #A78BFA; }
+.pill-admin   { background: rgba(52,211,153,0.15);  color: #34D399; }
+
+.nav-group ul { list-style: none; }
+
+.nav-group ul li a {
+  display: block;
+  color: var(--sidebar-fg);
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.3rem 1.25rem;
+  border-radius: 0;
+  transition: background 0.12s, color 0.12s;
+  line-height: 1.45;
+}
+
+.nav-group ul li a:hover {
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+}
+
+.nav-group ul li a.active {
+  background: rgba(37,99,235,0.15);
+  color: #93C5FD;
+}
+
+/* ─── Content ─── */
+
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: 840px;
+  padding: 3rem 3.5rem 7rem;
+}
+
+/* ─── Page header ─── */
+
+.page-header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sample-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #FEF9C3;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.sample-badge::before { content: '✦'; font-size: 0.6rem; }
+
+.breadcrumb {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+.page-header h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: normal;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.page-header p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  max-width: 60ch;
+  line-height: 1.75;
+}
+
+.doc-type-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.doc-type-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tag-feature { background: #E0F2FE; color: #0369A1; }
+.tag-concept { background: #EDE9FE; color: #6D28D9; }
+.tag-admin   { background: #D1FAE5; color: #065F46; }
+
+/* ─── Doc sections ─── */
+
+.doc-block {
+  margin-bottom: 5rem;
+}
+
+.doc-block-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.doc-block-type {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.type-feature { background: #E0F2FE; color: #0369A1; }
+.type-concept { background: #EDE9FE; color: #6D28D9; }
+.type-admin   { background: #D1FAE5; color: #065F46; }
+
+.doc-block h2 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: normal;
+  color: var(--ink);
+  text-wrap: balance;
+  line-height: 1.25;
+}
+
+.doc-block h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2rem 0 0.6rem;
+}
+
+.doc-block p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  max-width: 64ch;
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.doc-block p strong { color: var(--ink); font-weight: 600; }
+
+.doc-block ul,
+.doc-block ol {
+  margin: 0.5rem 0 1.1rem 1.25rem;
+  max-width: 60ch;
+}
+
+.doc-block li {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  margin-bottom: 0.45rem;
+  line-height: 1.7;
+}
+
+.doc-block li strong { color: var(--ink); }
+
+/* inline code */
+.doc-block code {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  background: var(--accent-light);
+  color: #1D4ED8;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+/* ─── Steps ─── */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: 600px;
+  margin: 1.25rem 0;
+}
+
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 0 1rem;
+  align-items: start;
+}
+
+.step:first-child { border-radius: 8px 8px 0 0; }
+.step:last-child  { border-radius: 0 0 8px 8px; }
+.step:only-child  { border-radius: 8px; }
+
+.step-num {
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.step-body {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+
+.step-body code {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  background: var(--accent-light);
+  color: #1D4ED8;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+.step-note {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+/* ─── UI mockup ─── */
+
+.ui-mockup {
+  background: #F1F5F9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1.25rem 0;
+  max-width: 520px;
+}
+
+.ui-titlebar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ui-dot { width: 10px; height: 10px; border-radius: 50%; }
+.ui-dot-red { background: #FC8181; }
+.ui-dot-yellow { background: #F6E05E; }
+.ui-dot-green { background: #68D391; }
+
+.ui-titlebar-label {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  margin-left: 0.5rem;
+  font-weight: 500;
+}
+
+.ui-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+
+.ui-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ui-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ui-input {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-input.focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+.ui-select {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ui-caret { color: var(--ink-2); font-size: 0.7rem; }
+
+.ui-btn-row { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.25rem; }
+
+.ui-btn {
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: default;
+}
+
+.ui-btn-ghost { background: #fff; border: 1px solid var(--border); color: var(--ink-2); }
+.ui-btn-primary { background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+
+.caption {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  text-align: center;
+  margin-top: -0.5rem;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+/* ─── Callouts ─── */
+
+.callout {
+  border-radius: 0 6px 6px 0;
+  padding: 0.875rem 1.1rem;
+  margin: 1.25rem 0;
+  max-width: 64ch;
+}
+
+.callout p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.callout p code {
+  background: rgba(0,0,0,0.07) !important;
+}
+
+.callout-note { border-left: 3px solid var(--accent); background: var(--accent-light); }
+.callout-note p { color: #1E3A8A; }
+
+.callout-tip { border-left: 3px solid #059669; background: #ECFDF5; }
+.callout-tip p { color: #064E3B; }
+
+.callout-warn { border-left: 3px solid #D97706; background: #FFFBEB; }
+.callout-warn p { color: #78350F; }
+
+.callout-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.note-label  { color: var(--accent); }
+.tip-label   { color: #059669; }
+.warn-label  { color: #D97706; }
+
+/* ─── Concept diagram (CSS) ─── */
+
+.concept-diagram {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  max-width: 560px;
+}
+
+.diagram-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.diagram-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 0.75rem;
+}
+
+.diagram-box {
+  flex: 1;
+  background: var(--accent-light);
+  border: 1px solid #BFDBFE;
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  text-align: center;
+}
+
+.diagram-box-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.1rem;
+}
+
+.diagram-box-sub {
+  font-size: 0.68rem;
+  color: #3B82F6;
+}
+
+.diagram-arrow {
+  padding: 0 0.6rem;
+  color: #CBD5E1;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.diagram-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.75rem 0;
+}
+
+.diagram-note {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ─── Concept table ─── */
+
+.concept-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin: 1rem 0;
+}
+
+.concept-table th {
+  text-align: left;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  padding: 0.55rem 0.75rem;
+  border-bottom: 2px solid var(--border);
+  background: #F8FAFC;
+}
+
+.concept-table td {
+  padding: 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-2);
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.concept-table tr:last-child td { border-bottom: none; }
+
+.concept-table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.table-wrapper { overflow-x: auto; margin-bottom: 1rem; }
+
+/* ─── Permission table ─── */
+
+.perm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 1rem 0;
+}
+
+.perm-table th {
+  text-align: left;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  padding: 0.6rem 0.9rem;
+  border-bottom: 2px solid var(--border);
+  background: #F8FAFC;
+}
+
+.perm-table th:not(:first-child) { text-align: center; }
+
+.perm-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.perm-table td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+.perm-table td:not(:first-child) { text-align: center; }
+
+.perm-table tr:last-child td { border-bottom: none; }
+
+.check { color: #16A34A; font-size: 1rem; }
+.dash  { color: #CBD5E1; font-size: 1rem; }
+
+/* role badges */
+.role-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.role-owner  { background: #FEF9C3; color: #92400E; }
+.role-admin  { background: #EDE9FE; color: #6D28D9; }
+.role-member { background: #ECFDF5; color: #065F46; }
+.role-viewer { background: #F1F5F9; color: #475569; }
+
+/* ─── Admin steps ─── */
+
+.admin-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+  max-width: 580px;
+}
+
+.admin-card-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-card-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  flex-shrink: 0;
+}
+
+.admin-card p {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  margin-bottom: 0;
+  max-width: none;
+  line-height: 1.65;
+}
+
+.path {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: #6D28D9;
+  background: #EDE9FE;
+  padding: 0.12em 0.4em;
+  border-radius: 3px;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 860px) {
+  body { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .nav-group { display: none; }
+  .content { padding: 2rem 1.5rem 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar" aria-label="Documentation navigation">
+  <div class="sidebar-header">
+    <div class="sidebar-product">Orbit</div>
+    <div class="sidebar-title">Product Documentation</div>
+  </div>
+
+  <a href="../index.html" class="back-link">Portfolio</a>
+
+  <div class="nav-group">
+    <div class="nav-group-label"><span class="doc-type-pill pill-feature">Feature</span> Feature guide</div>
+    <ul>
+      <li><a href="#feature-overview">Overview</a></li>
+      <li><a href="#feature-before">Before you begin</a></li>
+      <li><a href="#feature-steps">Invite teammates</a></li>
+      <li><a href="#feature-manage">Manage invitations</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label"><span class="doc-type-pill pill-concept">Concept</span> Conceptual doc</div>
+    <ul>
+      <li><a href="#concept-overview">How notifications work</a></li>
+      <li><a href="#concept-channels">Notification channels</a></li>
+      <li><a href="#concept-routing">Routing rules</a></li>
+      <li><a href="#concept-batching">Batching and quiet hours</a></li>
+    </ul>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label"><span class="doc-type-pill pill-admin">Admin</span> Admin guide</div>
+    <ul>
+      <li><a href="#admin-overview">Roles and permissions</a></li>
+      <li><a href="#admin-roles">Role reference</a></li>
+      <li><a href="#admin-assign">Assign roles</a></li>
+      <li><a href="#admin-sso">SSO and provisioning</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="content">
+
+  <div class="page-header">
+    <div class="sample-badge">Writing sample — fictional product (Orbit)</div>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Portfolio</a>
+      <span aria-hidden="true">›</span>
+      <span>Product documentation</span>
+    </nav>
+    <h1>Orbit product documentation samples</h1>
+    <p>Three documentation types for <strong>Orbit</strong>, a fictional team project and goal-tracking tool. Each section demonstrates a different writing approach — task-oriented, conceptual, and administrative.</p>
+    <div class="doc-type-row">
+      <span class="doc-type-tag tag-feature">Feature guide</span>
+      <span class="doc-type-tag tag-concept">Conceptual doc</span>
+      <span class="doc-type-tag tag-admin">Admin guide</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1 — FEATURE GUIDE
+  ════════════════════════════════════════════ -->
+
+  <section class="doc-block" id="feature">
+
+    <div class="doc-block-header">
+      <span class="doc-block-type type-feature">Feature guide</span>
+      <h2 id="feature-overview">Invite teammates to your workspace</h2>
+    </div>
+
+    <p>Orbit workspaces are shared spaces where your team tracks projects, goals, and progress together. Inviting teammates gives them access to your workspace so they can contribute to projects, leave comments, and stay up to date on work that affects them.</p>
+
+    <p>You can invite people by email or share an invite link. Both methods let you set a role before the invitation is sent.</p>
+
+    <h3 id="feature-before">Before you begin</h3>
+    <p>You need the <strong>Admin</strong> or <strong>Owner</strong> role to invite new members. If you don't see the invite option, ask your workspace admin to either upgrade your role or send the invitation on your behalf.</p>
+
+    <div class="callout callout-note">
+      <span class="callout-label note-label">Note</span>
+      <p>Free workspaces are limited to 5 members. To invite more people, upgrade to a Pro or Business plan under <span class="path">Settings → Billing</span>.</p>
+    </div>
+
+    <h3 id="feature-steps">Invite a teammate by email</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Open Settings</div>
+          <div class="step-body">In the left sidebar, click your workspace name at the top, then select <strong>Settings</strong> from the menu.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Go to Members</div>
+          <div class="step-body">In Settings, select <strong>Members</strong> from the left panel. You'll see a list of everyone currently in the workspace.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Click Invite members</div>
+          <div class="step-body">Select <strong>Invite members</strong> in the top right. An invitation dialog opens.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Enter email addresses and choose a role</div>
+          <div class="step-body">Type one or more email addresses, separated by commas. Then select a role from the dropdown. The role determines what the invited person can see and do in your workspace — see <a href="#admin-roles" style="color: var(--accent);">Role reference</a> for a full breakdown.</div>
+          <div class="step-note">You can change someone's role at any time from the Members page.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Send the invitation</div>
+          <div class="step-body">Click <strong>Send invitations</strong>. Each person receives an email with a link to join. The link expires after 7 days.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-mockup" role="img" aria-label="Invite members dialog mockup">
+      <div class="ui-titlebar">
+        <div class="ui-dot ui-dot-red"></div>
+        <div class="ui-dot ui-dot-yellow"></div>
+        <div class="ui-dot ui-dot-green"></div>
+        <div class="ui-titlebar-label">Invite members</div>
+      </div>
+      <div class="ui-body">
+        <div class="ui-row">
+          <div class="ui-label">Email addresses</div>
+          <div class="ui-input focus">
+            <span>alex@company.com, priya@company.com</span>
+          </div>
+        </div>
+        <div class="ui-row">
+          <div class="ui-label">Role</div>
+          <div class="ui-select">
+            <span>Member</span>
+            <span class="ui-caret">▾</span>
+          </div>
+        </div>
+        <div class="ui-btn-row">
+          <div class="ui-btn ui-btn-ghost">Cancel</div>
+          <div class="ui-btn ui-btn-primary">Send invitations</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">The Invite members dialog — enter one or more email addresses, then pick a role before sending.</p>
+
+    <div class="callout callout-tip">
+      <span class="callout-label tip-label">Tip</span>
+      <p>If you're onboarding a large team, use the invite link instead of individual emails. Go to <span class="path">Settings → Members → Invite link</span> and share it directly. Anyone with the link can join until you disable it.</p>
+    </div>
+
+    <h3 id="feature-manage">Manage pending invitations</h3>
+    <p>Pending invitations appear in a separate tab on the Members page. From there you can:</p>
+    <ul>
+      <li><strong>Resend</strong> the invitation if the original email was missed or expired</li>
+      <li><strong>Revoke</strong> an invitation if someone should no longer receive access</li>
+      <li><strong>Copy the invite link</strong> and send it directly if the person prefers not to receive email</li>
+    </ul>
+    <p>Once someone accepts an invitation, they move from the Pending tab to the Active members list.</p>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2 — CONCEPTUAL DOC
+  ════════════════════════════════════════════ -->
+
+  <section class="doc-block" id="concept">
+
+    <div class="doc-block-header">
+      <span class="doc-block-type type-concept">Conceptual doc</span>
+      <h2 id="concept-overview">How Orbit notifications work</h2>
+    </div>
+
+    <p>Orbit sends notifications when something in your workspace changes — a comment is added to a project you're following, a goal is marked complete, a teammate mentions you. But not every change is equally important to every person, and a tool that notifies you about everything quickly becomes noise you learn to ignore.</p>
+
+    <p>Understanding how Orbit decides what to send, when, and where helps you configure notifications so that the ones you receive are genuinely useful.</p>
+
+    <h3 id="concept-channels">Notification channels</h3>
+    <p>Orbit delivers notifications through three channels. Each channel has different latency and visibility characteristics, which makes them suited to different kinds of updates.</p>
+
+    <div class="table-wrapper">
+      <table class="concept-table">
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Delivery</th>
+            <th>Best for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>In-app</td>
+            <td>Real-time, visible in the notification bell</td>
+            <td>Everything — acts as a complete log of all activity you're subscribed to</td>
+          </tr>
+          <tr>
+            <td>Email</td>
+            <td>Batched every 15 minutes, or immediately for direct mentions</td>
+            <td>Updates you need to act on, or want a record of outside Orbit</td>
+          </tr>
+          <tr>
+            <td>Slack</td>
+            <td>Real-time if the Slack integration is connected</td>
+            <td>Time-sensitive updates for teams already living in Slack</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>You can enable or disable each channel independently. In-app notifications are always on and cannot be disabled — they form the baseline record. Email and Slack are optional.</p>
+
+    <h3 id="concept-routing">How Orbit decides what to notify you about</h3>
+    <p>Orbit uses a subscription model. You are automatically subscribed to an item when you:</p>
+    <ul>
+      <li>Create it</li>
+      <li>Are assigned to it</li>
+      <li>Comment on it</li>
+      <li>Are mentioned in it</li>
+    </ul>
+    <p>You can also manually follow any project, goal, or task without being assigned to it. Orbit will then notify you whenever that item is updated, just as if you were a participant.</p>
+
+    <div class="concept-diagram" role="img" aria-label="Notification routing diagram showing how an event flows through filters to reach a user">
+      <div class="diagram-title">How a notification reaches you</div>
+      <div class="diagram-row">
+        <div class="diagram-box">
+          <div class="diagram-box-label">Event occurs</div>
+          <div class="diagram-box-sub">e.g. comment added</div>
+        </div>
+        <div class="diagram-arrow" aria-hidden="true">→</div>
+        <div class="diagram-box">
+          <div class="diagram-box-label">Subscription check</div>
+          <div class="diagram-box-sub">Are you subscribed?</div>
+        </div>
+        <div class="diagram-arrow" aria-hidden="true">→</div>
+        <div class="diagram-box">
+          <div class="diagram-box-label">Preference filter</div>
+          <div class="diagram-box-sub">Which channels?</div>
+        </div>
+        <div class="diagram-arrow" aria-hidden="true">→</div>
+        <div class="diagram-box">
+          <div class="diagram-box-label">Delivery</div>
+          <div class="diagram-box-sub">In-app / email / Slack</div>
+        </div>
+      </div>
+      <div class="diagram-divider"></div>
+      <div class="diagram-note">Quiet hours and batching rules apply at the delivery stage, not earlier — the notification is always generated; delivery may be deferred.</div>
+    </div>
+
+    <p>One important detail: <strong>the notification is always generated when the event happens.</strong> Quiet hours and batching don't cancel a notification — they defer when it's delivered. This means you won't miss anything; you'll just receive it later.</p>
+
+    <h3 id="concept-batching">Batching and quiet hours</h3>
+    <p>Email notifications are batched by default to avoid inbox overload. Instead of sending one email per event, Orbit groups updates from the past 15 minutes into a single digest. If nothing new arrives within 15 minutes of a previous update, the batch is sent immediately.</p>
+
+    <p>Direct mentions are the one exception: if someone mentions you by name in a comment, that notification is sent immediately regardless of batching settings. The assumption is that a direct mention usually warrants a prompt response.</p>
+
+    <p>Quiet hours let you pause email and Slack notifications during times you don't want to be interrupted — overnight, during focused work, or across weekends. Configure quiet hours in <span class="path">Profile → Notifications → Quiet hours</span>. In-app notifications continue to accumulate during quiet hours and are waiting for you when you return.</p>
+
+    <div class="callout callout-warn">
+      <span class="callout-label warn-label">Important</span>
+      <p>Quiet hours are personal settings — they apply to your account only and don't affect what other workspace members receive. Workspace admins cannot set quiet hours on behalf of members.</p>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 3 — ADMIN GUIDE
+  ════════════════════════════════════════════ -->
+
+  <section class="doc-block" id="admin">
+
+    <div class="doc-block-header">
+      <span class="doc-block-type type-admin">Admin guide</span>
+      <h2 id="admin-overview">Manage roles and permissions</h2>
+    </div>
+
+    <p>Orbit uses role-based access control to determine what each workspace member can see and do. Every member has exactly one role. Roles are workspace-wide — there are no project-level roles.</p>
+
+    <p>This guide covers what each role can do, how to assign or change roles, and how role provisioning works if your workspace uses SSO.</p>
+
+    <h3 id="admin-roles">Role reference</h3>
+    <p>Orbit has four roles, in descending order of access:</p>
+
+    <div class="table-wrapper">
+      <table class="perm-table">
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th><span class="role-badge role-owner">Owner</span></th>
+            <th><span class="role-badge role-admin">Admin</span></th>
+            <th><span class="role-badge role-member">Member</span></th>
+            <th><span class="role-badge role-viewer">Viewer</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>View projects and goals</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Comment and add reactions</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>Create and edit projects</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>Invite and remove members</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>Change member roles</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>Manage billing and plan</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>Delete the workspace</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+          <tr>
+            <td>Transfer ownership</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+            <td><span class="dash">—</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-note">
+      <span class="callout-label note-label">Note</span>
+      <p>A workspace can have only one Owner at a time. To transfer ownership, the current Owner must go to <span class="path">Settings → Members</span>, select the target member, and choose <strong>Transfer ownership</strong>. The transfer is immediate and cannot be undone without the new Owner's cooperation.</p>
+    </div>
+
+    <h3 id="admin-assign">Assign or change a member's role</h3>
+    <p>You need the <strong>Admin</strong> or <strong>Owner</strong> role to change another member's role. Admins cannot promote anyone to Owner or change another Admin's role — only the Owner can do that.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Go to Settings → Members</div>
+          <div class="step-body">Open workspace settings and select <strong>Members</strong>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Find the member</div>
+          <div class="step-body">Use the search bar to find the member by name or email. Click their row to open their member panel.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Select a new role</div>
+          <div class="step-body">In the member panel, click the current role badge and select a new role from the list. The change takes effect immediately — no confirmation email is sent.</div>
+          <div class="step-note">The affected member's session is updated within 60 seconds. They don't need to log out and back in.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 id="admin-sso">SSO and automated provisioning</h3>
+    <p>On Business and Enterprise plans, you can connect Orbit to your identity provider (IdP) via SAML 2.0. Once SSO is enabled:</p>
+
+    <div class="admin-card">
+      <div class="admin-card-title">Automatic provisioning</div>
+      <p>When someone from your organization signs in to Orbit for the first time via SSO, an account is created automatically and they are assigned the default role set in <span class="path">Settings → SSO → Default member role</span>. No admin action is required.</p>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-title">SCIM deprovisioning</div>
+      <p>If your IdP supports SCIM, Orbit can automatically remove or suspend members when they are removed from your IdP directory. Enable SCIM under <span class="path">Settings → SSO → SCIM provisioning</span> and follow the setup guide for your specific IdP.</p>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-title">Role mapping</div>
+      <p>You can map IdP groups to Orbit roles using the role mapping table in <span class="path">Settings → SSO → Role mapping</span>. Members in a mapped group are automatically assigned the corresponding Orbit role when they sign in. Manual role changes are overwritten on the next SSO login.</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-label warn-label">Important</span>
+      <p>Enabling SSO does not automatically disable password-based login. To require SSO for all members, turn on <strong>Enforce SSO</strong> in <span class="path">Settings → SSO</span>. Members who have not yet logged in via SSO will be locked out until they do so.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+// Highlight active nav link on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.sidebar a[href^="#"]').forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.sidebar a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+document.querySelectorAll('[id]').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
