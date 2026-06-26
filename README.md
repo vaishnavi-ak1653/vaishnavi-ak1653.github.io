@@ -1,0 +1,21 @@
+# Vaishnavi Arunkumar — Portfolio
+
+Technical writing and UX writing portfolio, published via GitHub Pages.
+
+**Live site:** https://vaishnavi-ak1653.github.io
+
+## Structure
+
+```
+index.html                    # Portfolio home
+samples/
+  getting-started.html        # Developer docs sample (Sentinel CLI)
+  ux-writing.html             # UX writing samples (Relay dashboard)
+case-study/
+  index.html                  # Case study: AI documentation agent
+```
+
+## Publishing
+
+This site is served directly by GitHub Pages from the `main` branch root.
+No build step required — edit the HTML files and push.

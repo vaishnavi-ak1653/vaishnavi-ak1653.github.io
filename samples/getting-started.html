@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get started with Sentinel CLI — Vaishnavi Arunkumar</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ground: #F8FAFC;
+  --surface: #FFFFFF;
+  --ink: #1A202C;
+  --ink-2: #4A5568;
+  --accent: #2563EB;
+  --accent-light: #EBF2FF;
+  --border: #E2E8F0;
+  --sidebar-bg: #0F172A;
+  --sidebar-fg: #CBD5E1;
+  --sidebar-2: #64748B;
+  --sidebar-accent: #38BDF8;
+  --code-bg: #1E2D3D;
+  --code-fg: #D4E2F7;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', Menlo, 'Cascadia Code', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--ground);
+  color: var(--ink);
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Doc sidebar ─── */
+
+.doc-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  padding: 1.75rem 1.25rem 2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--sidebar-2);
+  text-decoration: none;
+  font-size: 0.78rem;
+  margin-bottom: 2rem;
+  transition: color 0.15s;
+}
+
+.back-link:hover, .back-link:focus { color: var(--sidebar-fg); outline: none; }
+.back-link::before { content: '←'; }
+
+.toc-heading {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(100,116,139,0.7);
+  margin-bottom: 0.75rem;
+}
+
+.toc-list {
+  list-style: none;
+}
+
+.toc-list li + li { margin-top: 0.05rem; }
+
+.toc-list a {
+  color: var(--sidebar-fg);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1.4;
+}
+
+.toc-list a:hover,
+.toc-list a:focus {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  outline: none;
+}
+
+.toc-nested {
+  list-style: none;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  margin: 0.15rem 0 0.15rem 0.5rem;
+}
+
+.toc-nested a {
+  font-size: 0.775rem;
+  color: var(--sidebar-2);
+}
+
+/* ─── Doc content ─── */
+
+.doc-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 780px;
+  padding: 3rem 3.5rem 6rem;
+}
+
+/* Sample badge */
+.sample-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #FEF9C3;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 1.75rem;
+  letter-spacing: 0.03em;
+}
+
+.sample-badge::before {
+  content: '✦';
+  font-size: 0.6rem;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb span { color: var(--ink-2); }
+
+/* Typography */
+.doc-content h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: normal;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.doc-meta {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.doc-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: normal;
+  color: var(--ink);
+  margin: 2.5rem 0 0.75rem;
+  text-wrap: balance;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.doc-content h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1.5rem 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.doc-content p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  max-width: 65ch;
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.doc-content p:last-child { margin-bottom: 0; }
+
+.doc-content strong { color: var(--ink); font-weight: 600; }
+
+.doc-content ul,
+.doc-content ol {
+  margin: 0.5rem 0 1rem 1.25rem;
+  max-width: 62ch;
+}
+
+.doc-content li {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+
+.doc-content li strong { color: var(--ink); }
+
+/* Inline code */
+.doc-content code {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  background: var(--accent-light);
+  color: #1D4ED8;
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+}
+
+/* Code blocks */
+.code-block {
+  background: var(--code-bg);
+  border-radius: 8px;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.code-lang {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.code-block pre {
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--code-fg);
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.code-block code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Syntax colors */
+.c-comment { color: #64748B; font-style: italic; }
+.c-string { color: #86EFAC; }
+.c-keyword { color: #7DD3FC; }
+.c-flag { color: #FCA5A5; }
+.c-prompt { color: #475569; user-select: none; }
+.c-output { color: #94A3B8; }
+.c-critical { color: #FCA5A5; font-weight: 600; }
+.c-high { color: #FDBA74; }
+.c-success { color: #86EFAC; }
+
+/* Tabs */
+.tab-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin: 1.25rem 0 0;
+}
+
+.tab-btn {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover { color: var(--accent); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Note / callout */
+.callout {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  padding: 0.875rem 1.1rem;
+  margin: 1.25rem 0;
+  max-width: 65ch;
+}
+
+.callout p {
+  font-size: 0.875rem;
+  color: #1E3A8A;
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.callout-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+/* Output example */
+.output-block {
+  background: #0D1117;
+  border: 1px solid #30363D;
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.output-block pre {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  line-height: 1.7;
+  color: #C9D1D9;
+}
+
+/* Field list (metadata) */
+.field-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.5rem;
+  font-size: 0.85rem;
+  margin: 0.75rem 0 1rem;
+  max-width: 60ch;
+}
+
+.field-key {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.field-val { color: var(--ink-2); }
+
+/* Next steps */
+.next-steps {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.next-steps h3 {
+  margin-top: 0;
+  border: none;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.next-steps ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.next-steps li::before { content: none; }
+
+.next-steps a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.next-steps a::before { content: '→'; }
+.next-steps a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  .doc-sidebar { width: 100%; height: auto; position: static; padding: 1rem 1.25rem; }
+  .toc-list, .toc-heading { display: none; }
+  .doc-content { padding: 2rem 1.5rem 4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav class="doc-sidebar" aria-label="Documentation navigation">
+  <a href="../index.html" class="back-link">Portfolio</a>
+
+  <div class="toc-heading">On this page</div>
+  <ul class="toc-list" role="list">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#before-you-begin">Before you begin</a></li>
+    <li><a href="#install">Install Sentinel</a>
+      <ul class="toc-nested">
+        <li><a href="#install">macOS</a></li>
+        <li><a href="#install">Linux</a></li>
+        <li><a href="#install">Windows</a></li>
+      </ul>
+    </li>
+    <li><a href="#first-scan">Scan your first project</a></li>
+    <li><a href="#read-output">Read the output</a></li>
+    <li><a href="#fix">Apply fixes</a></li>
+    <li><a href="#next-steps">Next steps</a></li>
+  </ul>
+</nav>
+
+<article class="doc-content">
+
+  <div class="sample-badge">Writing sample — fictional product</div>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Portfolio</a>
+    <span aria-hidden="true">›</span>
+    <span>Developer docs</span>
+    <span aria-hidden="true">›</span>
+    <span>Get started with Sentinel CLI</span>
+  </nav>
+
+  <h1 id="top">Get started with Sentinel CLI</h1>
+
+  <div class="doc-meta">
+    <span>Type: Getting started guide</span>
+    <span>Audience: Backend and DevOps engineers</span>
+    <span>Reading time: ~5 min</span>
+  </div>
+
+  <h2 id="overview">Overview</h2>
+  <p>Sentinel is a command-line tool that scans your project's dependencies for known vulnerabilities, then surfaces actionable fixes you can apply in seconds. It supports Node.js, Python, Go, and .NET projects, and integrates with most CI/CD pipelines without configuration.</p>
+  <p>This guide walks you through installing Sentinel, running your first scan, and understanding the output.</p>
+
+  <h2 id="before-you-begin">Before you begin</h2>
+  <p>Make sure your environment meets these requirements before installing:</p>
+  <ul>
+    <li><strong>Operating system:</strong> macOS 12+, Ubuntu 20.04+, or Windows 10/11</li>
+    <li><strong>A supported manifest file:</strong> <code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, or <code>*.csproj</code></li>
+    <li><strong>Internet connection:</strong> Sentinel queries the advisory database on each scan. Offline mode is available with an enterprise license.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="callout-label">Note</span>
+    <p>Sentinel does not require administrator privileges on macOS or Linux. On Windows, run PowerShell as a standard user.</p>
+  </div>
+
+  <h2 id="install">Install Sentinel</h2>
+
+  <div class="tab-bar" role="tablist" aria-label="Operating system">
+    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-mac" id="tab-mac">macOS</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-linux" id="tab-linux">Linux</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-win" id="tab-win">Windows</button>
+  </div>
+
+  <div id="panel-mac" class="tab-panel active" role="tabpanel" aria-labelledby="tab-mac">
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-lang">bash</span></div>
+      <pre><code><span class="c-prompt">$ </span>brew install sentinel-cli</code></pre>
+    </div>
+    <p>Homebrew installs Sentinel and adds it to your <code>PATH</code> automatically. If you don't have Homebrew, <a href="#" style="color: var(--accent);">install it first</a>.</p>
+  </div>
+
+  <div id="panel-linux" class="tab-panel" role="tabpanel" aria-labelledby="tab-linux">
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-lang">bash</span></div>
+      <pre><code><span class="c-prompt">$ </span>curl -fsSL https://get.sentinel-cli.dev/install.sh | bash</code></pre>
+    </div>
+    <p>The script installs Sentinel to <code>~/.local/bin</code> and updates your shell profile. Reload your shell after installation:</p>
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-lang">bash</span></div>
+      <pre><code><span class="c-prompt">$ </span>source ~/.bashrc   <span class="c-comment"># or ~/.zshrc</span></code></pre>
+    </div>
+  </div>
+
+  <div id="panel-win" class="tab-panel" role="tabpanel" aria-labelledby="tab-win">
+    <div class="code-block">
+      <div class="code-block-header"><span class="code-lang">powershell</span></div>
+      <pre><code><span class="c-prompt">PS> </span>winget install Sentinel.CLI</code></pre>
+    </div>
+    <p>Alternatively, download the <code>.msi</code> installer from the <a href="#" style="color: var(--accent);">Sentinel releases page</a> and run it manually.</p>
+  </div>
+
+  <h3>Verify the installation</h3>
+  <p>Confirm Sentinel installed correctly:</p>
+  <div class="code-block">
+    <div class="code-block-header"><span class="code-lang">bash</span></div>
+    <pre><code><span class="c-prompt">$ </span>sentinel --version
+<span class="c-output">sentinel 2.1.0</span></code></pre>
+  </div>
+
+  <h2 id="first-scan">Scan your first project</h2>
+  <p>Navigate to the root of your project — the directory that contains your manifest file — then run:</p>
+  <div class="code-block">
+    <div class="code-block-header"><span class="code-lang">bash</span></div>
+    <pre><code><span class="c-prompt">$ </span>sentinel scan</code></pre>
+  </div>
+
+  <p>Sentinel automatically detects your manifest file and scans all listed dependencies against the advisory database. The first scan builds a local index, which may take 30–60 seconds. Subsequent scans are faster.</p>
+
+  <div class="callout">
+    <span class="callout-label">Tip</span>
+    <p>To scan a specific manifest file rather than the detected one, pass the path: <code>sentinel scan --file path/to/requirements.txt</code></p>
+  </div>
+
+  <h2 id="read-output">Read the output</h2>
+  <p>A typical scan result looks like this:</p>
+
+  <div class="output-block">
+    <pre>Scanning 134 dependencies in /my-project...
+
+<span style="color:#86EFAC">✔</span> Advisory database: up to date
+<span style="color:#FCA5A5">✖</span> <span style="color:#FCA5A5;font-weight:600">3 critical</span>  ·  <span style="color:#FDBA74;font-weight:600">8 high</span>  ·  <span style="color:#FEF08A;font-weight:600">12 medium</span>  ·  <span style="color:#94A3B8">47 low</span>
+
+CRITICAL
+  lodash 4.17.15
+  <span style="color:#94A3B8">→</span> CVE-2021-23337: Command injection via template
+  <span style="color:#94A3B8">Fix: upgrade to</span> <span style="color:#86EFAC">lodash@4.17.21</span>
+
+  axios 0.21.0
+  <span style="color:#94A3B8">→</span> CVE-2021-3749: ReDoS in Axios URL parser
+  <span style="color:#94A3B8">Fix: upgrade to</span> <span style="color:#86EFAC">axios@0.21.4</span>
+
+  node-fetch 2.6.0
+  <span style="color:#94A3B8">→</span> CVE-2022-0235: Exposure of sensitive information
+  <span style="color:#94A3B8">Fix: upgrade to</span> <span style="color:#86EFAC">node-fetch@2.6.7</span>
+
+Run `sentinel fix` to apply all safe upgrades automatically.</pre>
+  </div>
+
+  <p>Each finding includes:</p>
+  <ul>
+    <li><strong>Package and version</strong> — the affected dependency as it appears in your manifest</li>
+    <li><strong>CVE identifier</strong> — links to the full advisory in the National Vulnerability Database</li>
+    <li><strong>Plain-language description</strong> — what the vulnerability allows an attacker to do</li>
+    <li><strong>Recommended fix</strong> — the minimum safe version, confirmed not to introduce breaking changes</li>
+  </ul>
+
+  <h2 id="fix">Apply fixes</h2>
+  <p>Sentinel can apply upgrades directly to your manifest and lock file. To apply all safe upgrades at once:</p>
+  <div class="code-block">
+    <div class="code-block-header"><span class="code-lang">bash</span></div>
+    <pre><code><span class="c-prompt">$ </span>sentinel fix</code></pre>
+  </div>
+
+  <p>To preview the changes without writing them:</p>
+  <div class="code-block">
+    <div class="code-block-header"><span class="code-lang">bash</span></div>
+    <pre><code><span class="c-prompt">$ </span>sentinel fix <span class="c-flag">--dry-run</span></code></pre>
+  </div>
+
+  <p>To fix a single package:</p>
+  <div class="code-block">
+    <div class="code-block-header"><span class="code-lang">bash</span></div>
+    <pre><code><span class="c-prompt">$ </span>sentinel fix lodash</code></pre>
+  </div>
+
+  <div class="callout">
+    <span class="callout-label">Note</span>
+    <p>Sentinel only applies upgrades that satisfy your existing version constraints. If a fix requires a major version bump, Sentinel flags it and explains the breaking change so you can decide whether to proceed.</p>
+  </div>
+
+  <div class="next-steps" id="next-steps">
+    <h3>Next steps</h3>
+    <ul>
+      <li><a href="#">Configure scan profiles</a> — exclude false positives and scope scans to specific dependency groups</li>
+      <li><a href="#">Integrate with CI/CD</a> — block pull requests that introduce new critical vulnerabilities</li>
+      <li><a href="#">Set up PR remediation</a> — get fix suggestions directly in pull request comments</li>
+      <li><a href="#">CLI reference</a> — full list of flags, environment variables, and exit codes</li>
+    </ul>
+  </div>
+
+</article>
+
+<script>
+// Tab functionality
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const bar = btn.closest('.tab-bar');
+    const allBtns = bar.querySelectorAll('.tab-btn');
+    const panelId = btn.getAttribute('aria-controls');
+
+    allBtns.forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+
+    // Hide all sibling panels (panels follow the tab bar)
+    let next = bar.nextElementSibling;
+    while (next && next.classList.contains('tab-panel')) {
+      next.classList.remove('active');
+      next = next.nextElementSibling;
+    }
+
+    const target = document.getElementById(panelId);
+    if (target) target.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: AI Documentation Agent — Vaishnavi Arunkumar</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ground: #F8FAFC;
+  --surface: #FFFFFF;
+  --ink: #1A202C;
+  --ink-2: #4A5568;
+  --accent: #2563EB;
+  --accent-light: #EBF2FF;
+  --border: #E2E8F0;
+  --sidebar-bg: #0F172A;
+  --sidebar-fg: #CBD5E1;
+  --sidebar-2: #64748B;
+  --sidebar-accent: #38BDF8;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', Menlo, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--ground);
+  color: var(--ink);
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ─── */
+
+.doc-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  padding: 1.75rem 1.25rem 2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--sidebar-2);
+  text-decoration: none;
+  font-size: 0.78rem;
+  margin-bottom: 2rem;
+  transition: color 0.15s;
+}
+
+.back-link:hover, .back-link:focus { color: var(--sidebar-fg); outline: none; }
+.back-link::before { content: '←'; }
+
+.toc-heading {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(100,116,139,0.7);
+  margin-bottom: 0.75rem;
+}
+
+.toc-list { list-style: none; }
+.toc-list li + li { margin-top: 0.05rem; }
+
+.toc-list a {
+  color: var(--sidebar-fg);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toc-list a:hover, .toc-list a:focus {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  outline: none;
+}
+
+.sidebar-meta {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meta-item { display: flex; flex-direction: column; gap: 0.15rem; }
+.meta-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(100,116,139,0.6); }
+.meta-value { font-size: 0.8rem; color: var(--sidebar-fg); }
+.meta-value.award { color: #FCD34D; font-weight: 600; }
+
+/* ─── Content ─── */
+
+.doc-content {
+  flex: 1;
+  min-width: 0;
+  padding: 3rem 4rem 6rem;
+  max-width: 760px;
+}
+
+.badge-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+}
+
+.badge-sample {
+  background: #FEF9C3;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.badge-sample::before { content: '✦'; font-size: 0.6rem; }
+
+.badge-award {
+  background: #1E293B;
+  color: #FCD34D;
+  border: 1px solid #78350F;
+}
+
+.badge-award::before { content: '🏆'; font-size: 0.65rem; }
+
+.breadcrumb {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+.doc-content h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: normal;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.doc-meta {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ─── Body copy ─── */
+
+.doc-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: normal;
+  color: var(--ink);
+  margin: 3rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  text-wrap: balance;
+}
+
+.doc-content p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  max-width: 64ch;
+  margin-bottom: 1.1rem;
+  line-height: 1.8;
+}
+
+.doc-content p strong { color: var(--ink); font-weight: 600; }
+
+.doc-content ul {
+  margin: 0.5rem 0 1.1rem 1.25rem;
+  max-width: 60ch;
+}
+
+.doc-content li {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+
+.doc-content li strong { color: var(--ink); }
+
+/* ─── Callout ─── */
+
+.callout {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  max-width: 62ch;
+}
+
+.callout p {
+  font-size: 0.875rem;
+  color: #1E3A8A;
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.callout-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+/* ─── Flow diagram ─── */
+
+.flow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  max-width: 680px;
+}
+
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  min-width: 90px;
+}
+
+.flow-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.flow-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  max-width: 80px;
+}
+
+.flow-sub {
+  font-size: 0.68rem;
+  color: var(--ink-2);
+  line-height: 1.4;
+  max-width: 80px;
+  margin-top: 0.2rem;
+}
+
+.flow-arrow {
+  font-size: 1.1rem;
+  color: var(--border);
+  padding: 0 0.25rem;
+  margin-top: 0.75rem;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+/* ─── Outcome cards ─── */
+
+.outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.outcome-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  border-top: 3px solid var(--accent);
+}
+
+.outcome-stat {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--accent);
+  font-weight: normal;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.outcome-desc {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  .doc-sidebar { width: 100%; height: auto; position: static; padding: 1rem 1.25rem; }
+  .toc-list, .toc-heading, .sidebar-meta { display: none; }
+  .doc-content { padding: 2rem 1.5rem 4rem; }
+  .flow { gap: 0.5rem; }
+  .flow-arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav class="doc-sidebar" aria-label="Case study navigation">
+  <a href="../index.html" class="back-link">Portfolio</a>
+
+  <div class="toc-heading">On this page</div>
+  <ul class="toc-list" role="list">
+    <li><a href="#context">Context</a></li>
+    <li><a href="#problem">The problem</a></li>
+    <li><a href="#approach">My approach</a></li>
+    <li><a href="#build">What I built</a></li>
+    <li><a href="#outcome">Outcome</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+
+  <div class="sidebar-meta">
+    <div class="meta-item">
+      <span class="meta-label">Type</span>
+      <span class="meta-value">Case study</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Role</span>
+      <span class="meta-value">Technical Writer + Builder</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Award</span>
+      <span class="meta-value award">🏆 Best AI Innovation — Endor Labs Hackathon</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Tools</span>
+      <span class="meta-value">Python, LLMs, RAG, Jira, GitHub</span>
+    </div>
+  </div>
+</nav>
+
+<article class="doc-content">
+
+  <div class="badge-row">
+    <span class="badge badge-sample">Writing sample</span>
+    <span class="badge badge-award">Best AI Innovation — Endor Labs Hackathon</span>
+  </div>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Portfolio</a>
+    <span aria-hidden="true">›</span>
+    <span>Case study</span>
+    <span aria-hidden="true">›</span>
+    <span>AI documentation agent</span>
+  </nav>
+
+  <h1>Building an AI-powered documentation lifecycle</h1>
+
+  <div class="doc-meta">
+    <span>Endor Labs — 2025</span>
+    <span>Technical Writer + Builder</span>
+  </div>
+
+  <h2 id="context">Context</h2>
+  <p>Endor Labs is a cloud-native application security platform. The product moves fast — new features ship across multiple engineering teams every sprint, and documentation has to keep up. I'm a Technical Writer 1, and for most of my first year I spent a large portion of each week doing the same sequence: get assigned a Jira ticket, find the right engineers to talk to, read through pull requests and source code to understand what actually shipped, then write the doc.</p>
+  <p>That sequence worked. But it was slow, and a lot of the friction came from steps that felt mechanical — gathering context that was already written down somewhere, just scattered across too many systems.</p>
+
+  <h2 id="problem">The problem</h2>
+  <p>When a new feature ships, the relevant context exists — in the Jira ticket, in the PR description, in the code changes, in Slack threads, in existing documentation. None of it is missing. It's just in five different places, none of which talk to each other.</p>
+  <p>A technical writer's first hour on any new doc is often spent on a context-gathering loop:</p>
+  <ul>
+    <li>Read the Jira ticket to understand the intent</li>
+    <li>Find the linked pull request</li>
+    <li>Read the PR diff and description to understand what actually changed</li>
+    <li>Cross-reference with existing docs to understand what needs updating</li>
+    <li>Message an engineer to clarify something that wasn't obvious</li>
+    <li>Start writing — but often loop back when the first draft reveals a gap</li>
+  </ul>
+  <p>For a single ticket, this could take two to four hours before a first draft existed. Multiplied across a sprint, it was the main constraint on throughput.</p>
+
+  <div class="callout">
+    <span class="callout-label">The question I started with</span>
+    <p>What if the context-gathering part happened before I sat down to write — automatically, from a Jira ticket, before I even opened a document?</p>
+  </div>
+
+  <h2 id="approach">My approach</h2>
+  <p>I started by mapping what information was actually needed to write a good first draft, and where each piece lived. This wasn't a technical exercise — it was a documentation exercise. I was essentially writing a spec for my own workflow.</p>
+  <p>The information a good draft needs:</p>
+  <ul>
+    <li><strong>What changed:</strong> PR diff, commit messages, release tag</li>
+    <li><strong>Why it changed:</strong> Jira ticket description and acceptance criteria</li>
+    <li><strong>What the feature does, precisely:</strong> Source code, API contracts, config schema</li>
+    <li><strong>What users need to know:</strong> Existing docs for the area being modified</li>
+    <li><strong>Edge cases and constraints:</strong> Engineering discussion in PR comments, Slack threads</li>
+  </ul>
+  <p>Once I had this map, the problem became tractable: build a retrieval pipeline that collects these inputs for a given Jira ticket, then use a language model to synthesize them into a structured first draft.</p>
+
+  <h2 id="build">What I built</h2>
+  <p>The agent takes a Jira ticket ID as input and produces a publication-ready documentation draft as output. The pipeline runs in five stages:</p>
+
+  <div class="flow" role="img" aria-label="Documentation agent pipeline: Jira → Pull requests → Source code → Existing docs → Draft">
+    <div class="flow-step">
+      <div class="flow-icon">🎫</div>
+      <div class="flow-label">Jira ticket</div>
+      <div class="flow-sub">Feature intent, acceptance criteria</div>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-step">
+      <div class="flow-icon">📝</div>
+      <div class="flow-label">Pull requests</div>
+      <div class="flow-sub">Diffs, PR descriptions, comments</div>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-step">
+      <div class="flow-icon">🔍</div>
+      <div class="flow-label">Source code</div>
+      <div class="flow-sub">Config schema, API contracts</div>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-step">
+      <div class="flow-icon">📚</div>
+      <div class="flow-label">Existing docs</div>
+      <div class="flow-sub">Related pages via RAG</div>
+    </div>
+    <div class="flow-arrow" aria-hidden="true">→</div>
+    <div class="flow-step">
+      <div class="flow-icon">✍️</div>
+      <div class="flow-label">Draft</div>
+      <div class="flow-sub">Structured, ready to review</div>
+    </div>
+  </div>
+
+  <p>The existing docs retrieval uses a RAG setup — the documentation corpus is embedded and indexed, and the agent queries it using the feature name and related concepts from the Jira ticket. This means the draft already accounts for where the new content fits in the existing structure, rather than starting from zero.</p>
+  <p>The output is a Markdown document with a suggested heading structure, body content, code examples drawn from the PR diff, and a list of unresolved questions flagged for engineering review. It follows the voice and format conventions from our style guide, which I encoded into the system prompt.</p>
+  <p>As a companion project, I also built an AI skill for pull request reviews — it runs on new documentation PRs, identifies gaps against the linked ticket, and generates a review comment with specific suggested fixes. This sits alongside the draft agent as part of an end-to-end pipeline.</p>
+
+  <h2 id="outcome">Outcome</h2>
+  <p>The agent shipped as an internal tool at Endor Labs and won <strong>Best AI Innovation</strong> at the company hackathon. More concretely:</p>
+
+  <div class="outcome-grid">
+    <div class="outcome-card">
+      <div class="outcome-stat">~2hr</div>
+      <div class="outcome-desc">Typical time to first draft, down from 4–6 hours of manual context-gathering</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-stat">5+</div>
+      <div class="outcome-desc">Context sources synthesized per ticket automatically (Jira, PRs, code, docs, discussions)</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-stat">0</div>
+      <div class="outcome-desc">Context-gathering Slack messages needed per ticket for standard feature docs</div>
+    </div>
+  </div>
+
+  <p>The drafts still require review and editing — the agent is not a replacement for a technical writer, it's a research assistant that front-loads the mechanical work. The quality of the final doc is better, not just faster, because the draft arrives with more complete context than I'd typically have at the start of the writing process.</p>
+
+  <h2 id="reflection">Reflection</h2>
+  <p>The most useful thing I did was start by documenting the problem, not the solution. Writing out the information map — what a good draft needs, where each piece lives — clarified the architecture before I wrote a line of code. It also made it easier to explain the project to engineering stakeholders, because I was speaking their language about the inputs and outputs rather than the ML mechanics.</p>
+  <p>If I were building v2, I'd invest in better handling of features that don't have a clear Jira-to-PR link — which happens more often than you'd hope. I'd also make the unresolved-questions output more structured so it's easier to route to the right engineer automatically, rather than leaving that routing to me.</p>
+  <p>The broader lesson: documentation is an information retrieval problem before it's a writing problem. Getting that retrieval right is where the leverage is.</p>
+
+</article>
+
+</body>
+</html>
