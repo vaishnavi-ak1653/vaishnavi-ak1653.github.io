@@ -363,7 +363,8 @@ body {
   <nav aria-label="Portfolio sections">
     <ul>
       <li><a href="#overview">Overview</a></li>
-      <li><a href="#work">Writing samples</a></li>
+      <li><a href="#published">Published work</a></li>
+<li><a href="#work">Writing samples</a></li>
       <li><a href="#case-study">Case study</a></li>
       <li><a href="#skills">Skills</a></li>
     </ul>
@@ -374,7 +375,7 @@ body {
       <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
       vaishnaviak1653@gmail.com
     </a>
-    <a href="https://www.linkedin.com/in/vaishnaviarunkumar/" class="contact-link" target="_blank" rel="noopener">
+    <a href="https://www.linkedin.com/in/vaishnavi-arunkumar/" class="contact-link" target="_blank" rel="noopener">
       <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
       LinkedIn
     </a>
@@ -403,10 +404,65 @@ body {
     </div>
   </section>
 
-  <!-- Writing Samples -->
+  <!-- Published work -->
+<section class="section" id="published">
+<span class="eyebrow">Published work</span>
+<h2 class="section-heading">Documentation shipped to production.</h2>
+<div class="prose" style="margin-bottom: 1.5rem;">
+<p>Pages I wrote and own on the live Endor Labs documentation site. This is a selection rather than everything, chosen to show range across reference, workflow, and decision-oriented content.</p>
+</div>
+<div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+<a href="https://docs.endorlabs.com/introduction/doc-tools" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Interactive filter builders">
+<div class="card-type">Documentation tooling</div>
+<div class="card-title">Interactive filter builders</div>
+<p class="card-desc">Three React components I designed and built, for findings, dependencies, and projects. Readers assemble a valid filter query inside the docs instead of copying syntax out of a reference table. Around 2,700 lines across the three.</p>
+<span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+<a href="https://docs.endorlabs.com/inventory-insights/findings/finding-filters" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Working with finding filters">
+<div class="card-type">Product documentation</div>
+<div class="card-title">Working with finding filters</div>
+<p class="card-desc">How to search, prioritize, and manage security findings at scale. Includes an interactive filter builder I designed and built as a React component.</p>
+<span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+<a href="https://docs.endorlabs.com/scan/pr-scans/configure-pr-scans" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Pull request scanning">
+<div class="card-type">Workflow documentation</div>
+<div class="card-title">Pull request scanning</div>
+<p class="card-desc">A three-page section I created from scratch, covering how to configure PR scans, gate merges on findings, and run scans from the command line.</p>
+<span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+<a href="https://docs.endorlabs.com/inventory-insights/findings/dismiss-findings" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Dismiss findings">
+<div class="card-type">Content design</div>
+<div class="card-title">Dismiss findings</div>
+<p class="card-desc">Exception policies, ignore files, and snooze all hide a finding in different ways. This page exists so a user can tell which one they actually want.</p>
+<span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+<a href="https://docs.endorlabs.com/secure-ai-coding/huggingface-organization" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Hugging Face organization models">
+<div class="card-type">AI security</div>
+<div class="card-title">Hugging Face organization models</div>
+<p class="card-desc">A three-page section documenting a new feature area from scratch, covering connecting an organization, managing it, and reviewing model risk scores.</p>
+<span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+<a href="https://docs.endorlabs.com/best-practices/github-security-campaign" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: GitHub security campaign">
+<div class="card-type">Best practice guide</div>
+<div class="card-title">GitHub security campaign</div>
+<p class="card-desc">How to plan, run, and monitor a security campaign across an organization using Endor Labs alongside GitHub Advanced Security. Program-level guidance rather than a how-to.</p>
+<span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+<a href="https://docs.endorlabs.com/integrations/data-exporters/export-to-s3" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Export findings to S3">
+<div class="card-type">Integration documentation</div>
+<div class="card-title">Export findings to S3</div>
+<p class="card-desc">End-to-end guide to exporting findings and scan data into an AWS S3 bucket through the Endor Labs export framework. The longest page in this selection at around 2,300 words.</p>
+<span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+</div>
+</section>
+<!-- Writing Samples -->
   <section class="section" id="work">
     <span class="eyebrow">Writing Samples</span>
     <h2 class="section-heading">A range of formats and audiences.</h2>
+<div class="prose" style="margin-bottom: 1.5rem;">
+<p>Self-directed samples written for fictional products, covering formats I do not ship publicly.</p>
+</div>
 
     <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
       <a href="samples/getting-started.html" class="card" aria-label="Read: Get started with Sentinel CLI">
