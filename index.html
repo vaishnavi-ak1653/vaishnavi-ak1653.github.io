@@ -364,6 +364,7 @@ body {
     <ul>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#published">Published work</a></li>
+<li><a href="#tools">Tools &amp; automation</a></li>
 <li><a href="#work">Writing samples</a></li>
       <li><a href="#case-study">Case study</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -412,12 +413,6 @@ body {
 <p>Pages I wrote and own on the live Endor Labs documentation site. This is a selection rather than everything, chosen to show range across reference, workflow, and decision-oriented content.</p>
 </div>
 <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
-<a href="https://docs.endorlabs.com/introduction/doc-tools" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Interactive filter builders">
-<div class="card-type">Documentation tooling</div>
-<div class="card-title">Interactive filter builders</div>
-<p class="card-desc">Three React components I designed and built, for findings, dependencies, and projects. Readers assemble a valid filter query inside the docs instead of copying syntax out of a reference table. Around 2,700 lines across the three.</p>
-<span class="card-link">Read on docs.endorlabs.com</span>
-</a>
 <a href="https://docs.endorlabs.com/inventory-insights/findings/finding-filters" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Working with finding filters">
 <div class="card-type">Product documentation</div>
 <div class="card-title">Working with finding filters</div>
@@ -453,6 +448,34 @@ body {
 <div class="card-title">Export findings to S3</div>
 <p class="card-desc">End-to-end guide to exporting findings and scan data into an AWS S3 bucket through the Endor Labs export framework. The longest page in this selection at around 2,300 words.</p>
 <span class="card-link">Read on docs.endorlabs.com</span>
+</a>
+</div>
+</section>
+<!-- Tools & automation -->
+<section class="section" id="tools">
+<span class="eyebrow">Tools &amp; automation</span>
+<h2 class="section-heading">Things I built, not just wrote.</h2>
+<div class="prose" style="margin-bottom: 1.5rem;">
+<p>Documentation is a product, and some of its problems are engineering problems. These are the ones I solved with code.</p>
+</div>
+<div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+<a href="https://docs.endorlabs.com/introduction/doc-tools" class="card" target="_blank" rel="noopener" aria-label="Read on docs.endorlabs.com: Interactive documentation components">
+<div class="card-type">React components</div>
+<div class="card-title">Interactive documentation components</div>
+<p class="card-desc">Four components running on the live Endor Labs docs, around 3,070 lines of React. Three filter builders, for findings, dependencies, and projects, let readers assemble a valid query in the page instead of copying syntax out of a reference table. A fourth generates environment variable exports for the CLI.</p>
+<span class="card-link">See them running</span>
+</a>
+<a href="https://vaishnavi-ak1653.github.io/jira-sprint-priority-tracker/" class="card" target="_blank" rel="noopener" aria-label="Open the live demo: Jira sprint priority tracker">
+<div class="card-type">Personal tool · Python</div>
+<div class="card-title">Jira sprint priority tracker</div>
+<p class="card-desc">A kanban dashboard that answers what Jira does not. Of everything on the board, what needs attention first? It raises a docs ticket's priority when the engineering ticket it depends on is actively in progress. Live demo runs on fictional data. Source on GitHub.</p>
+<span class="card-link">Open the live demo</span>
+</a>
+<a href="https://www.linkedin.com/posts/vaishnavi-arunkumar_hackathon-teamwork-aiinnovation-ugcPost-7464549499512983552-wSBV/" class="card" target="_blank" rel="noopener" aria-label="Read about the AI Innovation Award">
+<div class="card-type">Hackathon · AI Innovation Award</div>
+<div class="card-title">Natural language querying for security findings</div>
+<p class="card-desc">A language model that turns plain English questions into verified Endor Labs API queries, instead of making people learn the filter syntax first. I fine-tuned and evaluated the model and built the demo interface. Team of three. Won the AI Innovation Award.</p>
+<span class="card-link">Read about the win</span>
 </a>
 </div>
 </section>
@@ -501,11 +524,11 @@ body {
     <h2 class="section-heading">Building an AI documentation agent.</h2>
     <div class="prose" style="margin-bottom: 1.5rem;">
       <p>At Endor Labs, I designed and built an end-to-end documentation agent that ingests a Jira ticket and produces a publication-ready draft — pulling context from source code, pull requests, engineering discussions, and existing docs.</p>
-      <p>The project won <strong>Best AI Innovation</strong> at the Endor Labs company hackathon. The case study walks through the problem, my approach, the architecture, and what I'd do differently.</p>
+      <p>It shipped as an internal tool. The case study walks through the problem, my approach, the architecture, and what I'd do differently.</p>
     </div>
     <a href="case-study/index.html" class="card" style="display: inline-flex; max-width: 380px; text-decoration: none;" aria-label="Read the AI documentation agent case study">
       <div>
-        <div class="card-type">Case Study · Hackathon Winner</div>
+        <div class="card-type">Case Study · Internal tool</div>
         <div class="card-title">AI-powered documentation lifecycle</div>
         <p class="card-desc">From Jira ticket to published doc, with no manual handoffs.</p>
         <span class="card-link">Read case study</span>
