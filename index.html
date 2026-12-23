@@ -465,6 +465,18 @@ body {
 <p class="card-desc">Four components running on the live Endor Labs docs, around 3,070 lines of React. Three filter builders, for findings, dependencies, and projects, let readers assemble a valid query in the page instead of copying syntax out of a reference table. A fourth generates environment variable exports for the CLI.</p>
 <span class="card-link">See them running</span>
 </a>
+<a href="case-study/docs-quality-automation.html#link-watch" class="card" aria-label="Read the case study: Link watch">
+<div class="card-type">Monitoring · Node.js, GitHub Actions</div>
+<div class="card-title">Link watch</div>
+<p class="card-desc">A daily check of every link a reader can reach on the published docs: redirects, section anchors, and around 800 live URLs. It alerts the team in Slack when one breaks. Its first run found 70 broken section links, and I fixed all of them.</p>
+<span class="card-link">Read the case study</span>
+</a>
+<a href="case-study/docs-quality-automation.html#pr-review" class="card" aria-label="Read the case study: Docs PR review">
+<div class="card-type">AI review · Claude Code, GitHub Actions</div>
+<div class="card-title">Docs PR review</div>
+<p class="card-desc">I extended a teammate's AI code reviewer to review documentation. It checks pull requests against the style guide and the product source code, and posts each finding as a suggested fix on the pull request.</p>
+<span class="card-link">Read the case study</span>
+</a>
 <a href="https://vaishnavi-ak1653.github.io/jira-sprint-priority-tracker/" class="card" target="_blank" rel="noopener" aria-label="Open the live demo: Jira sprint priority tracker">
 <div class="card-type">Personal tool · Python</div>
 <div class="card-title">Jira sprint priority tracker</div>
@@ -520,12 +532,13 @@ body {
 
   <!-- Case Study -->
   <section class="section" id="case-study">
-    <span class="eyebrow">Case Study</span>
-    <h2 class="section-heading">Building an AI documentation agent.</h2>
+    <span class="eyebrow">Case Studies</span>
+    <h2 class="section-heading">How I build tools for documentation.</h2>
     <div class="prose" style="margin-bottom: 1.5rem;">
       <p>At Endor Labs, I designed and built an end-to-end documentation agent that ingests a Jira ticket and produces a publication-ready draft — pulling context from source code, pull requests, engineering discussions, and existing docs.</p>
-      <p>It shipped as an internal tool. The case study walks through the problem, my approach, the architecture, and what I'd do differently.</p>
+      <p>I also built the checks that keep the published docs correct: a daily monitor for broken links, and an AI reviewer for documentation pull requests. Each case study walks through the problem, my approach, and what I'd do differently.</p>
     </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: stretch;">
     <a href="case-study/index.html" class="card" style="display: inline-flex; max-width: 380px; text-decoration: none;" aria-label="Read the AI documentation agent case study">
       <div>
         <div class="card-type">Case Study · Internal tool</div>
@@ -534,6 +547,15 @@ body {
         <span class="card-link">Read case study</span>
       </div>
     </a>
+    <a href="case-study/docs-quality-automation.html" class="card" style="display: inline-flex; max-width: 380px; text-decoration: none;" aria-label="Read the docs quality automation case study">
+      <div>
+        <div class="card-type">Case Study · Internal tools</div>
+        <div class="card-title">Catching documentation problems before readers do</div>
+        <p class="card-desc">Link monitoring and AI pull request review for a 400-page docs site.</p>
+        <span class="card-link">Read case study</span>
+      </div>
+    </a>
+    </div>
   </section>
 
   <!-- Skills -->
@@ -581,6 +603,7 @@ body {
           <span class="tag">Jira</span>
           <span class="tag">Confluence</span>
           <span class="tag">Python</span>
+          <span class="tag">GitHub Actions</span>
         </div>
       </div>
     </div>

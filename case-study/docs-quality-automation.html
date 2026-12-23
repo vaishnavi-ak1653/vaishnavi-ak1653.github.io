@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: Docs Quality Automation, Vaishnavi Arunkumar</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ground: #F8FAFC;
+  --surface: #FFFFFF;
+  --ink: #1A202C;
+  --ink-2: #4A5568;
+  --accent: #2563EB;
+  --accent-light: #EBF2FF;
+  --border: #E2E8F0;
+  --sidebar-bg: #0F172A;
+  --sidebar-fg: #CBD5E1;
+  --sidebar-2: #64748B;
+  --sidebar-accent: #38BDF8;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', Menlo, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--ground);
+  color: var(--ink);
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── Sidebar ─── */
+
+.doc-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  padding: 1.75rem 1.25rem 2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--sidebar-2);
+  text-decoration: none;
+  font-size: 0.78rem;
+  margin-bottom: 2rem;
+  transition: color 0.15s;
+}
+
+.back-link:hover, .back-link:focus { color: var(--sidebar-fg); outline: none; }
+.back-link::before { content: '←'; }
+
+.toc-heading {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(100,116,139,0.7);
+  margin-bottom: 0.75rem;
+}
+
+.toc-list { list-style: none; }
+.toc-list li + li { margin-top: 0.05rem; }
+
+.toc-list a {
+  color: var(--sidebar-fg);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toc-list a:hover, .toc-list a:focus {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  outline: none;
+}
+
+.sidebar-meta {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meta-item { display: flex; flex-direction: column; gap: 0.15rem; }
+.meta-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(100,116,139,0.6); }
+.meta-value { font-size: 0.8rem; color: var(--sidebar-fg); }
+.meta-value.award { color: #FCD34D; font-weight: 600; }
+
+/* ─── Content ─── */
+
+.doc-content {
+  flex: 1;
+  min-width: 0;
+  padding: 3rem 4rem 6rem;
+  max-width: 760px;
+}
+
+.badge-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+}
+
+.badge-sample {
+  background: #FEF9C3;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+
+.badge-sample::before { content: '✦'; font-size: 0.6rem; }
+
+.badge-award {
+  background: #1E293B;
+  color: #FCD34D;
+  border: 1px solid #78350F;
+}
+
+.badge-award::before { content: '🏆'; font-size: 0.65rem; }
+
+.breadcrumb {
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+.doc-content h1 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: normal;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.doc-meta {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* ─── Body copy ─── */
+
+.doc-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: normal;
+  color: var(--ink);
+  margin: 3rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  text-wrap: balance;
+}
+
+.doc-content p {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  max-width: 64ch;
+  margin-bottom: 1.1rem;
+  line-height: 1.8;
+}
+
+.doc-content p strong { color: var(--ink); font-weight: 600; }
+
+.doc-content ul {
+  margin: 0.5rem 0 1.1rem 1.25rem;
+  max-width: 60ch;
+}
+
+.doc-content li {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+
+.doc-content li strong { color: var(--ink); }
+
+/* ─── Callout ─── */
+
+.callout {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  max-width: 62ch;
+}
+
+.callout p {
+  font-size: 0.875rem;
+  color: #1E3A8A;
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.callout-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+/* ─── Flow diagram ─── */
+
+.flow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  max-width: 680px;
+}
+
+.flow-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  min-width: 90px;
+}
+
+.flow-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.flow-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  max-width: 80px;
+}
+
+.flow-sub {
+  font-size: 0.68rem;
+  color: var(--ink-2);
+  line-height: 1.4;
+  max-width: 80px;
+  margin-top: 0.2rem;
+}
+
+.flow-arrow {
+  font-size: 1.1rem;
+  color: var(--border);
+  padding: 0 0.25rem;
+  margin-top: 0.75rem;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+/* ─── Outcome cards ─── */
+
+.outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.outcome-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  border-top: 3px solid var(--accent);
+}
+
+.outcome-stat {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--accent);
+  font-weight: normal;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.outcome-desc {
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* ─── Responsive ─── */
+
+@media (max-width: 800px) {
+  body { flex-direction: column; }
+  .doc-sidebar { width: 100%; height: auto; position: static; padding: 1rem 1.25rem; }
+  .toc-list, .toc-heading, .sidebar-meta { display: none; }
+  .doc-content { padding: 2rem 1.5rem 4rem; }
+  .flow { gap: 0.5rem; }
+  .flow-arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+/* ─── Inline code ─── */
+
+.doc-content code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--accent-light);
+  color: #1E3A8A;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<nav class="doc-sidebar" aria-label="Case study navigation">
+  <a href="../index.html" class="back-link">Portfolio</a>
+
+  <div class="toc-heading">On this page</div>
+  <ul class="toc-list" role="list">
+    <li><a href="#context">Context</a></li>
+    <li><a href="#link-watch">Link watch</a></li>
+    <li><a href="#pr-review">Docs PR review</a></li>
+    <li><a href="#outcome">Outcome</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+
+  <div class="sidebar-meta">
+    <div class="meta-item">
+      <span class="meta-label">Type</span>
+      <span class="meta-value">Case study</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Role</span>
+      <span class="meta-value">Technical Writer + Builder</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Tools</span>
+      <span class="meta-value">Node.js, Bash, GitHub Actions, Claude Code, Slack API</span>
+    </div>
+  </div>
+</nav>
+
+<article class="doc-content">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Portfolio</a>
+    <span aria-hidden="true">›</span>
+    <span>Case study</span>
+    <span aria-hidden="true">›</span>
+    <span>Docs quality automation</span>
+  </nav>
+
+  <h1>Catching documentation problems before readers do</h1>
+
+  <div class="doc-meta">
+    <span>Endor Labs, 2026</span>
+    <span>Technical Writer + Builder</span>
+  </div>
+
+  <h2 id="context">Context</h2>
+  <p>The Endor Labs documentation has more than 400 pages, and the product ships every week. Two kinds of problem kept reaching readers. Links broke quietly when pages moved or headings were renamed. And pull requests merged with errors a reviewer could have caught, if the reviewer had time to read every page against the style guide and the product code.</p>
+  <p>Neither problem needed more writing. Each needed a check that runs every time, so I built two.</p>
+
+  <h2 id="link-watch">Link watch: monitoring the published docs</h2>
+  <p><strong>The problem.</strong> The build already checked that internal links pointed at real pages. It could not see three failures. A redirect could point at a page that was renamed months later. A redirect could send readers to the wrong page and still return a 200. And a link to a section, such as <code>/scan/java#build-requirements</code>, still works after someone renames that heading. The reader just lands at the top of the page with no sign that anything went wrong.</p>
+  <p><strong>What I built.</strong> Link watch runs every morning in GitHub Actions and posts to the docs team's Slack channel when something breaks. It runs four independent checks:</p>
+  <ul>
+    <li><strong>Redirects:</strong> finds duplicate, circular, and malformed redirect rules, and redirects that hide a real page. It runs offline in milliseconds.</li>
+    <li><strong>Anchors:</strong> resolves every section link against the headings that actually render on the target page, including headings inside reusable snippets and collapsible components.</li>
+    <li><strong>Live site:</strong> requests about 800 published URLs in about a minute, and confirms each redirect lands on the page it says it does, not just any page.</li>
+    <li><strong>Source:</strong> runs the docs platform's own link checker over the source files.</li>
+  </ul>
+  <p><strong>Decisions that mattered.</strong></p>
+  <ul>
+    <li><strong>I derived the rules from the real site.</strong> Section links depend on how the docs platform turns a heading into an ID. I collected 394 heading-to-ID pairs from the live site and wrote a test against them. My first sample of 40 pages missed three characters, which got ten real headings wrong, so the test now checks that every character case is covered.</li>
+    <li><strong>An alert means something is broken.</strong> If most requests fail at once, the site or the network is down. That is not link rot, so the check reports an outage and posts nothing.</li>
+    <li><strong>Silence is not proof.</strong> A weekly heartbeat posts the scorecard even when nothing is broken, so the team can tell a clean run from a workflow that stopped running.</li>
+    <li><strong>No permanent exceptions.</strong> When I first ran the anchor check, it found 70 broken section links. I fixed all 70 and emptied the list of known failures, so any new broken link now fails the check.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="callout-label">Writing the alert</span>
+    <p>The Slack alert is written like a doc. Problems are grouped by kind and sorted worst first, so the first line is what readers are hitting right now. Each group names its fix, and the people who own it are tagged in the line that triggers a notification.</p>
+  </div>
+
+  <h2 id="pr-review">Docs PR review: an AI reviewer for documentation</h2>
+  <p><strong>The starting point.</strong> A teammate had built an AI review skill for code. It ran parallel agents that checked for bugs and Go style. Docs pull requests needed different checks, and some of them only a docs writer would know to ask for.</p>
+  <p><strong>My part.</strong> I extended it into a reviewer for documentation and made it run on pull requests in GitHub. Each check is a separate lane, and a lane runs only when the pull request touches what it reviews:</p>
+  <ul>
+    <li><strong>Style:</strong> reviews changed pages against the team's style guide. The lane reads the guide itself instead of keeping its own copy of the rules, so the two cannot drift apart.</li>
+    <li><strong>Product claims:</strong> checks what a page says about the product against the product's source code, such as a flag, an API field, or a UI label. It reports only what the code contradicts, and lists separately what it could not verify.</li>
+    <li><strong>Navigation and API paths:</strong> checks that new pages are registered and moved pages leave a redirect behind, and that every API field path a page mentions exists. These are deterministic, so they run as scripts, not AI agents.</li>
+    <li><strong>Spelling and style alerts:</strong> turns each linter alert into a rewritten line, written to follow the style guide, that the author can apply directly.</li>
+    <li><strong>Freshness:</strong> lists the sections of each changed page that have not been updated in months, so the author can recheck them while the page is open.</li>
+  </ul>
+  <p><strong>Decisions that mattered.</strong></p>
+  <ul>
+    <li><strong>Comments lead with the fix.</strong> Each comment opens with what to change, gives one sentence of reasoning, and includes a suggestion the author can apply directly.</li>
+    <li><strong>A pull request cannot change its own review.</strong> The GitHub workflow always runs the reviewer and its instructions from the main branch, and it only reads the pull request, never runs it.</li>
+    <li><strong>Cost set in one place.</strong> Three lanes run on a smaller, cheaper model. The choice lives in one shared registry, so changing a lane's model is a one-line edit.</li>
+  </ul>
+
+  <h2 id="outcome">Outcome</h2>
+
+  <div class="outcome-grid">
+    <div class="outcome-card">
+      <div class="outcome-stat">70</div>
+      <div class="outcome-desc">Broken section links found and fixed on the first run of link watch</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-stat">~800</div>
+      <div class="outcome-desc">Published URLs checked every morning, in about a minute</div>
+    </div>
+    <div class="outcome-card">
+      <div class="outcome-stat">6</div>
+      <div class="outcome-desc">Review lanes I added for docs, each running only when a pull request needs it</div>
+    </div>
+  </div>
+
+  <p>Both tools run in production for the docs team. Link watch catches breakage the day it happens instead of when a customer reports it. Docs PR review runs on request with a label or a comment, and posts its findings as inline suggestions on the pull request.</p>
+
+  <h2 id="reflection">Reflection</h2>
+  <p>Both projects taught me the same thing. A check is only useful if people trust it. A check that cries wolf gets muted, and one that stays quiet when it is broken gives false confidence. Most of my design time went into the cases where the tool should <strong>not</strong> speak: outages, false positives, and findings that are not worth a comment.</p>
+  <p>They also kept the docs as the source of truth. The reviewer reads the style guide rather than copying it, and link watch learns its rules from the published site. When the guide or the platform changes, the tools follow.</p>
+
+</article>
+
+</body>
+</html>

@@ -471,7 +471,7 @@ body {
 
   <p>The existing docs retrieval uses a RAG setup — the documentation corpus is embedded and indexed, and the agent queries it using the feature name and related concepts from the Jira ticket. This means the draft already accounts for where the new content fits in the existing structure, rather than starting from zero.</p>
   <p>The output is a Markdown document with a suggested heading structure, body content, code examples drawn from the PR diff, and a list of unresolved questions flagged for engineering review. It follows the voice and format conventions from our style guide, which I encoded into the system prompt.</p>
-  <p>As a companion project, I also built an AI skill for pull request reviews — it runs on new documentation PRs, identifies gaps against the linked ticket, and generates a review comment with specific suggested fixes. This sits alongside the draft agent as part of an end-to-end pipeline.</p>
+  <p>As a companion project, I extended a teammate's AI code reviewer to review documentation pull requests, checking each one against the style guide and the product source code. It is covered in its own case study, <a href="docs-quality-automation.html#pr-review">Catching documentation problems before readers do</a>.</p>
 
   <h2 id="outcome">Outcome</h2>
   <p>The agent shipped as an internal tool at Endor Labs. More concretely:</p>

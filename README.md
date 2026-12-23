@@ -13,6 +13,7 @@ samples/
   ux-writing.html             # UX writing samples (Relay dashboard)
 case-study/
   index.html                  # Case study: AI documentation agent
+  docs-quality-automation.html  # Case study: link watch and docs PR review
 ```
 
 ## Publishing
