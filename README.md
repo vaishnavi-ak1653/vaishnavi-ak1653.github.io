@@ -8,7 +8,7 @@ Technical writing and UX writing portfolio, published via GitHub Pages.
 
 ```
 index.html                    # Portfolio home
-samples/
+samples/                      # Not linked from the home page (removed Dec 2026), kept to restore later
   getting-started.html        # Developer docs sample (Sentinel CLI)
   ux-writing.html             # UX writing samples (Relay dashboard)
 case-study/
